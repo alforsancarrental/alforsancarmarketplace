@@ -1,6 +1,10 @@
 import { getCurrentUser, saveSession, signOut } from '../auth.js';
 import { DEMO_VEHICLES } from '../mock-data.js';
 import { escapeHTML, formatNumber, formatPrice, getCurrency, setCurrency, getFavourites, toggleFavourite, showToast } from '../utils.js';
+import { applyLanguage, initLanguageSwitcher } from '../i18n.js';
+
+initLanguageSwitcher({ dashboard: true });
+applyLanguage();
 
 const ENQUIRY_KEY = 'alforsan_buyer_enquiries';
 const user = getCurrentUser();

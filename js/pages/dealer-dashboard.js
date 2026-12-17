@@ -1,5 +1,9 @@
 import { getCurrentUser, saveSession, signOut } from '../auth.js';
 import { escapeHTML, formatNumber, showToast } from '../utils.js';
+import { applyLanguage, initLanguageSwitcher } from '../i18n.js';
+
+initLanguageSwitcher({ dashboard: true });
+applyLanguage();
 
 const STORAGE_KEY = 'alforsan_submissions';
 const user = getCurrentUser();

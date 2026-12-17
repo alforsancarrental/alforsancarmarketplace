@@ -99,7 +99,11 @@
           Upload a CSV with columns: <code>make,model,year,price,currency,city</code>. All bulk-uploaded vehicles enter <strong>Pending Review</strong> for administrator verification.
         </p>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
-          <input type="file" id="bulk-csv-input" accept=".csv" />
+          <div class="file-picker">
+            <input type="file" id="bulk-csv-input" class="file-picker-input" accept=".csv" />
+            <label class="file-picker-button" for="bulk-csv-input">Choose File</label>
+            <span class="file-picker-name" id="bulk-csv-input-name" aria-live="polite">No file chosen</span>
+          </div>
           <button type="button" class="btn btn-gold btn-sm" id="process-csv-btn">Upload Fleet CSV</button>
         </div>
       </section>

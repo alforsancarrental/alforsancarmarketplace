@@ -70,18 +70,30 @@
 
           <div class="identity-upload passport-upload" id="passport-upload">
             <label for="reg-id-passport">Passport Image</label>
-            <input type="file" id="reg-id-passport" accept="image/jpeg,image/png,image/webp" />
+            <div class="file-picker">
+              <input type="file" id="reg-id-passport" class="file-picker-input" accept="image/jpeg,image/png,image/webp" />
+              <label class="file-picker-button" for="reg-id-passport">Choose File</label>
+              <span class="file-picker-name" id="reg-id-passport-name" aria-live="polite">No file chosen</span>
+            </div>
             <p>Upload a clear image of the passport biodata page.</p>
           </div>
 
           <div class="identity-upload dual-upload" id="dual-id-upload">
             <div class="auth-field">
               <label for="reg-id-front">Front of ID</label>
-              <input type="file" id="reg-id-front" accept="image/jpeg,image/png,image/webp" />
+              <div class="file-picker">
+                <input type="file" id="reg-id-front" class="file-picker-input" accept="image/jpeg,image/png,image/webp" />
+                <label class="file-picker-button" for="reg-id-front">Choose File</label>
+                <span class="file-picker-name" id="reg-id-front-name" aria-live="polite">No file chosen</span>
+              </div>
             </div>
             <div class="auth-field">
               <label for="reg-id-back">Back of ID</label>
-              <input type="file" id="reg-id-back" accept="image/jpeg,image/png,image/webp" />
+              <div class="file-picker">
+                <input type="file" id="reg-id-back" class="file-picker-input" accept="image/jpeg,image/png,image/webp" />
+                <label class="file-picker-button" for="reg-id-back">Choose File</label>
+                <span class="file-picker-name" id="reg-id-back-name" aria-live="polite">No file chosen</span>
+              </div>
             </div>
             <p>Upload clear, readable front and back images.</p>
           </div>

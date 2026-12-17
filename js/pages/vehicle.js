@@ -2,6 +2,7 @@ import { APP_CONFIG } from '../config.js';
 import { renderNavbar, renderFooter } from '../components.js';
 import { getPublishedVehicles } from '../vehicle-store.js';
 import { escapeHTML, formatNumber, formatPrice, getFavourites, toggleFavourite, showToast } from '../utils.js';
+import { getLang } from '../i18n.js';
 
 renderNavbar('browse');
 renderFooter();
@@ -16,8 +17,15 @@ function renderVehicle() {
   document.title = `${car.year} ${car.make} ${car.model} | ALFORSAN`;
   document.getElementById('bc-title').textContent = `${car.year} ${car.make} ${car.model}`;
   const isFav = getFavourites().includes(car.id);
+  const isArabic = getLang() === 'ar';
+  const favouriteLabel = isArabic
+    ? isFav ? '♥ تم الحفظ في المفضلة' : '♡ أضف إلى المفضلة'
+    : isFav ? '♥ Saved in Favourites' : '♡ Save to Favourites';
 
-  const waText = encodeURIComponent(`Hi, I'm interested in the ${car.year} ${car.make} ${car.model} (Ref: ${car.id}) on ALFORSAN.`);
+  const enquiryText = getLang() === 'ar'
+    ? `مرحباً، أنا مهتم بسيارة ${car.year} ${car.make} ${car.model} (المرجع: ${car.id}) على منصة الفرسان.`
+    : `Hi, I'm interested in the ${car.year} ${car.make} ${car.model} (Ref: ${car.id}) on ALFORSAN.`;
+  const waText = encodeURIComponent(enquiryText);
   const origCurrency = car.askingCurrency || 'AED';
   const origAmount = car.askingPrice || car.priceAED;
 
@@ -68,7 +76,7 @@ function renderVehicle() {
               WhatsApp Seller
             </a>
             <button type="button" class="btn btn-outline" id="detail-fav-btn">
-              ${isFav ? '♥ Saved in Favourites' : '♡ Save to Favourites'}
+              ${favouriteLabel}
             </button>
             <button type="button" class="btn btn-outline btn-sm" id="report-btn" style="color: var(--color-danger);">
               ⚑ Report Listing
@@ -92,7 +100,9 @@ function renderVehicle() {
 
   document.getElementById('detail-fav-btn')?.addEventListener('click', (e) => {
     const added = toggleFavourite(car.id);
-    e.currentTarget.textContent = added ? '♥ Saved in Favourites' : '♡ Save to Favourites';
+    e.currentTarget.textContent = getLang() === 'ar'
+      ? added ? '♥ تم الحفظ في المفضلة' : '♡ أضف إلى المفضلة'
+      : added ? '♥ Saved in Favourites' : '♡ Save to Favourites';
     showToast(added ? 'Saved to favourites' : 'Removed from favourites');
   });
 
@@ -146,6 +156,24 @@ function renderSimilar() {
 window.addEventListener('currencyChanged', () => {
   renderVehicle();
   renderSimilar();
+});
+window.addEventListener('langChanged', () => {
+  const isArabic = getLang() === 'ar';
+  const saved = getFavourites().includes(car.id);
+  const favouriteButton = document.getElementById('detail-fav-btn');
+  if (favouriteButton) {
+    favouriteButton.textContent = isArabic
+      ? saved ? '♥ تم الحفظ في المفضلة' : '♡ أضف إلى المفضلة'
+      : saved ? '♥ Saved in Favourites' : '♡ Save to Favourites';
+  }
+
+  const whatsappLink = document.querySelector('.action-stack a.btn-gold');
+  if (whatsappLink) {
+    const message = isArabic
+      ? `مرحباً، أنا مهتم بسيارة ${car.year} ${car.make} ${car.model} (المرجع: ${car.id}) على منصة الفرسان.`
+      : `Hi, I'm interested in the ${car.year} ${car.make} ${car.model} (Ref: ${car.id}) on ALFORSAN.`;
+    whatsappLink.href = `https://wa.me/${APP_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
 });
 
 renderVehicle();

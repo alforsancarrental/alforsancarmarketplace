@@ -359,7 +359,7 @@
   font-weight: 700;
 }
 
-.identity-upload input[type="file"] {
+.identity-upload input[type="file"]:not(.file-picker-input) {
   width: 100%;
   min-height: 42px;
   padding: 0.35rem;

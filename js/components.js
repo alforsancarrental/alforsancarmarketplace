@@ -1,6 +1,6 @@
 import { APP_CONFIG, CURRENCIES } from './config.js';
 import { getCurrency, setCurrency } from './utils.js';
-import { applyLanguage, getLang } from './i18n.js';
+import { applyLanguage, getLang, initLanguageSwitcher } from './i18n.js';
 
 export function renderNavbar(activePage = 'home') {
   const el = document.getElementById('site-header');
@@ -36,8 +36,8 @@ export function renderNavbar(activePage = 'home') {
               .map((code) => `<option value="${code}" ${code === currentCurrency ? 'selected' : ''}>${code}</option>`)
               .join('')}
           </select>
-          <button type="button" class="nav-select" id="lang-switcher" aria-label="Language">
-            ${currentLang === 'en' ? 'AR' : 'EN'}
+          <button type="button" class="nav-select" id="lang-switcher" aria-label="Language" data-i18n-preserve>
+            ${currentLang === 'en' ? 'العربية' : 'English'}
           </button>
           <a href="login.html" class="btn btn-outline-light btn-sm" data-i18n="login">${currentLang === 'ar' ? 'تسجيل الدخول' : 'Login'}</a>
           <a href="sell.html" class="btn btn-gold btn-sm" data-i18n="sellCar">${currentLang === 'ar' ? '+ أعلن عن سيارتك' : '+ Sell Your Car'}</a>
@@ -48,6 +48,7 @@ export function renderNavbar(activePage = 'home') {
   `;
 
   applyLanguage(currentLang);
+  initLanguageSwitcher();
 
   document.getElementById('mobile-toggle')?.addEventListener('click', () => {
     document.getElementById('nav-links')?.classList.toggle('open');
@@ -57,11 +58,6 @@ export function renderNavbar(activePage = 'home') {
     setCurrency(e.target.value);
   });
 
-  document.getElementById('lang-switcher')?.addEventListener('click', () => {
-    const next = getLang() === 'en' ? 'ar' : 'en';
-    applyLanguage(next);
-    renderNavbar(activePage);
-  });
 }
 
 export function renderFooter() {
@@ -124,6 +120,7 @@ export function renderFooter() {
       </div>
     </footer>
   `;
+  applyLanguage(getLang());
 }
 
 export function syncPageLanguage() {

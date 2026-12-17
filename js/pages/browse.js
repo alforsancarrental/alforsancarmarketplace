@@ -2,17 +2,25 @@ import { VEHICLE_CATEGORIES } from '../config.js';
 import { renderNavbar, renderFooter } from '../components.js';
 import { getPublishedVehicles } from '../vehicle-store.js';
 import { escapeHTML, formatNumber, formatPrice, getFavourites, toggleFavourite, showToast } from '../utils.js';
+import { getLang } from '../i18n.js';
 
 renderNavbar('browse');
 renderFooter();
 
 const categorySelect = document.getElementById('f-category');
-VEHICLE_CATEGORIES.forEach((cat) => {
-  const opt = document.createElement('option');
-  opt.value = cat.id;
-  opt.textContent = cat.name;
-  categorySelect.appendChild(opt);
-});
+function populateCategoryOptions() {
+  const selected = categorySelect.value;
+  categorySelect.querySelectorAll('option:not(:first-child)').forEach((option) => option.remove());
+  VEHICLE_CATEGORIES.forEach((cat) => {
+    const opt = document.createElement('option');
+    opt.value = cat.id;
+    opt.textContent = getLang() === 'ar' ? cat.nameAr : cat.name;
+    categorySelect.appendChild(opt);
+  });
+  categorySelect.value = selected;
+}
+
+populateCategoryOptions();
 
 const params = new URLSearchParams(window.location.search);
 const fields = {
@@ -145,4 +153,5 @@ document.getElementById('reset-filters').addEventListener('click', () => {
 });
 
 window.addEventListener('currencyChanged', applyFilters);
+window.addEventListener('langChanged', populateCategoryOptions);
 applyFilters();

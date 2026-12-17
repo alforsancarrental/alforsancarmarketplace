@@ -204,3 +204,20 @@
     padding: 1.25rem;
   }
 }
+.dash-lang-switcher {
+  width: calc(100% - 2rem);
+  margin: 0.75rem 1rem 0.5rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.dash-lang-switcher:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}

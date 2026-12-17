@@ -2,6 +2,7 @@ import { VEHICLE_CATEGORIES } from '../config.js';
 import { renderNavbar, renderFooter } from '../components.js';
 import { escapeHTML, showToast } from '../utils.js';
 import { getCurrentUser } from '../auth.js';
+import { getLang } from '../i18n.js';
 
 renderNavbar('sell');
 renderFooter();
@@ -25,12 +26,19 @@ if (!user) {
 
 function initializeSellForm() {
   const catSelect = document.getElementById('v-category');
-  VEHICLE_CATEGORIES.forEach((cat) => {
-    const opt = document.createElement('option');
-    opt.value = cat.id;
-    opt.textContent = cat.name;
-    catSelect.appendChild(opt);
-  });
+  function populateCategoryOptions() {
+    const selected = catSelect.value;
+    catSelect.innerHTML = '';
+    VEHICLE_CATEGORIES.forEach((cat) => {
+      const opt = document.createElement('option');
+      opt.value = cat.id;
+      opt.textContent = getLang() === 'ar' ? cat.nameAr : cat.name;
+      catSelect.appendChild(opt);
+    });
+    catSelect.value = selected;
+  }
+  populateCategoryOptions();
+  window.addEventListener('langChanged', populateCategoryOptions);
 
   const photoInput = document.getElementById('v-photos');
   const photoPreview = document.getElementById('photo-preview');

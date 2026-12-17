@@ -27,5 +27,5 @@ export const VEHICLE_CATEGORIES = [
   { id: 'van', name: 'Vans', nameAr: 'فان', icon: '🚐', image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=900&q=82' },
   { id: 'electric', name: 'Electric Vehicles', nameAr: 'كهربائية', icon: '⚡', image: 'https://images.unsplash.com/photo-1592833159155-c62df1b65634?auto=format&fit=crop&w=900&q=82' },
   { id: 'hybrid', name: 'Hybrid Vehicles', nameAr: 'هجينة', icon: '🔋', image: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=900&q=82' },
-  { id: 'commercial', name: 'Commercial', nameAr: 'تجارية', icon: '🚚', image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=82' },
+  { id: 'commercial', name: 'Commercial', nameAr: 'تجارية', icon: '🚚', image: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=82' },
 ];
