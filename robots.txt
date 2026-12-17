@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /supabase/
+
+Sitemap: https://alforsanmarketplace.com/sitemap.xml

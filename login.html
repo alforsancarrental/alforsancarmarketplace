@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/auth.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="auth-page">
+    <div class="auth-card auth-card-login">
+      <aside class="auth-visual">
+        <div class="auth-visual-overlay"></div>
+        <div class="auth-visual-content">
+          <span class="auth-eyebrow">ALFORSAN MARKETPLACE</span>
+          <h2>Your next vehicle.<br />Your next opportunity.</h2>
+          <p>Manage listings, saved vehicles, and verified enquiries from one secure account.</p>
+          <div class="auth-trust-row">
+            <span><b>✓</b> Admin reviewed</span>
+            <span><b>✓</b> Trusted community</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-header">
+          <span class="auth-header-mark">A</span>
+          <h1>Welcome Back</h1>
+          <p>Sign in to continue to your ALFORSAN account.</p>
+        </div>
+
+        <form class="auth-form" id="login-form">
+          <div class="auth-field">
+            <label for="login-email">Email Address</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">✉</span>
+              <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <div class="auth-label-row">
+              <label for="login-password">Password</label>
+              <a href="#" class="auth-help-link">Forgot password?</a>
+            </div>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon" aria-hidden="true">●</span>
+              <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" id="password-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="login-role">Account Portal</label>
+            <select id="login-role">
+              <option value="seller">Seller Dashboard</option>
+              <option value="dealer">Dealer Dashboard</option>
+              <option value="buyer">Buyer Dashboard</option>
+            </select>
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" id="remember-me" />
+            <span>Keep me signed in</span>
+          </label>
+
+          <button type="submit" class="btn btn-gold auth-submit">Sign In <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="demo-note">
+          <strong>Demo access</strong>
+          <span>Use any email and password to enter the selected portal.</span>
+        </div>
+
+        <div class="auth-footer">
+          New to ALFORSAN? <a href="register.html">Create an account</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/auth.js"></script>
+</body>
+</html>

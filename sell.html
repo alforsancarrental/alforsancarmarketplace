@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sell Your Car | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/sell.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="sell-banner">
+    <div class="container">
+      <h1>Sell Your Car on ALFORSAN</h1>
+      <p>Complete all sections below to submit your vehicle for administrator review. Private documents are kept strictly confidential.</p>
+    </div>
+  </section>
+
+  <main class="sell-layout" id="sell-container">
+    <div class="notice-bar">
+      <strong>Admin Approval Required:</strong> No vehicle advertisement appears publicly until our team verifies your vehicle details and supporting ownership documents.
+    </div>
+
+    <form id="sell-form">
+      <!-- A. Vehicle Information -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">A</span>
+          <h2>Vehicle Information</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="v-make">Manufacturer <span class="req">*</span></label>
+            <input type="text" id="v-make" placeholder="e.g. Toyota" required />
+          </div>
+          <div class="field">
+            <label for="v-model">Model <span class="req">*</span></label>
+            <input type="text" id="v-model" placeholder="e.g. Land Cruiser" required />
+          </div>
+          <div class="field">
+            <label for="v-year">Year <span class="req">*</span></label>
+            <input type="number" id="v-year" min="1980" max="2027" placeholder="2024" required />
+          </div>
+          <div class="field">
+            <label for="v-category">Category <span class="req">*</span></label>
+            <select id="v-category" required></select>
+          </div>
+          <div class="field">
+            <label for="v-trim">Trim</label>
+            <input type="text" id="v-trim" placeholder="e.g. VX-R, AMG Line" />
+          </div>
+          <div class="field">
+            <label for="v-engine">Engine</label>
+            <input type="text" id="v-engine" placeholder="e.g. 3.5L V6 Twin Turbo" />
+          </div>
+          <div class="field">
+            <label for="v-transmission">Transmission <span class="req">*</span></label>
+            <select id="v-transmission" required>
+              <option value="Automatic">Automatic</option>
+              <option value="Manual">Manual</option>
+              <option value="CVT">CVT</option>
+              <option value="Dual-Clutch">Dual-Clutch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-fuel">Fuel Type <span class="req">*</span></label>
+            <select id="v-fuel" required>
+              <option value="Petrol">Petrol</option>
+              <option value="Hybrid">Hybrid</option>
+              <option value="Electric">Electric</option>
+              <option value="Diesel">Diesel</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-mileage">Mileage (km) <span class="req">*</span></label>
+            <input type="number" id="v-mileage" min="0" placeholder="15000" required />
+          </div>
+          <div class="field">
+            <label for="v-extColor">Exterior Colour</label>
+            <input type="text" id="v-extColor" placeholder="Pearl White" />
+          </div>
+          <div class="field">
+            <label for="v-intColor">Interior Colour</label>
+            <input type="text" id="v-intColor" placeholder="Beige Leather" />
+          </div>
+          <div class="field">
+            <label for="v-specs">Regional Specs</label>
+            <select id="v-specs">
+              <option value="GCC">GCC Specs</option>
+              <option value="American">American Specs</option>
+              <option value="European">European Specs</option>
+              <option value="Japanese">Japanese Specs</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-seats">Seats</label>
+            <input type="number" id="v-seats" min="2" max="15" value="5" />
+          </div>
+          <div class="field">
+            <label for="v-doors">Doors</label>
+            <input type="number" id="v-doors" min="2" max="6" value="4" />
+          </div>
+        </div>
+      </section>
+
+      <!-- B. Financial Information -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">B</span>
+          <h2>Financial Information</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="v-price">Asking Price <span class="req">*</span></label>
+            <input type="number" id="v-price" min="1" placeholder="250000" required />
+          </div>
+          <div class="field">
+            <label for="v-currency">Currency <span class="req">*</span></label>
+            <select id="v-currency" required>
+              <option value="AED">AED</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="IQD">IQD</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-negotiable">Price Type</label>
+            <select id="v-negotiable">
+              <option value="Negotiable">Negotiable</option>
+              <option value="Fixed">Fixed Price</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="v-finance">Finance Status</label>
+            <select id="v-finance">
+              <option value="Paid in Full">Paid in Full (No Finance)</option>
+              <option value="Bank Finance Available">Bank Finance Available</option>
+              <option value="Under Active Finance">Under Active Finance</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Vehicle Condition -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">C</span>
+          <h2>Vehicle Condition & Description</h2>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="v-condition">Condition <span class="req">*</span></label>
+            <select id="v-condition" required>
+              <option value="Used">Used</option>
+              <option value="New">New</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-accident">Accident History Declaration <span class="req">*</span></label>
+            <select id="v-accident" required>
+              <option value="No Accidents">No Accidents</option>
+              <option value="Minor Cosmetic Repair">Minor Cosmetic Repair</option>
+              <option value="Previous Accident (Repaired)">Previous Accident (Repaired)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-service">Service History</label>
+            <select id="v-service">
+              <option value="Full Agency History">Full Agency History</option>
+              <option value="Partial Service History">Partial Service History</option>
+              <option value="Not Available">Not Available</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v-ownership">Ownership</label>
+            <input type="text" id="v-ownership" placeholder="e.g. First Owner" />
+          </div>
+          <div class="field full">
+            <label for="v-damage">Existing Damage Declaration / Notes</label>
+            <textarea id="v-damage" rows="3" placeholder="Disclose any scratches, dents, or mechanical issues honestly..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Location -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">D</span>
+          <h2>Location</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="v-country">Country <span class="req">*</span></label>
+            <input type="text" id="v-country" value="United Arab Emirates" required />
+          </div>
+          <div class="field">
+            <label for="v-city">City <span class="req">*</span></label>
+            <input type="text" id="v-city" placeholder="Dubai / Sharjah / Abu Dhabi" required />
+          </div>
+          <div class="field">
+            <label for="v-area">Area / Viewing Location</label>
+            <input type="text" id="v-area" placeholder="e.g. Al Barsha" />
+          </div>
+        </div>
+      </section>
+
+      <!-- E. Photographs -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">E</span>
+          <h2>Vehicle Photographs</h2>
+        </div>
+        <label class="upload-box" for="v-photos">
+          <strong>Click to upload exterior, interior, dashboard, odometer & engine photos</strong>
+          <div class="upload-hint">JPG, PNG, or WEBP • Max 5 MB per image</div>
+          <input type="file" id="v-photos" accept="image/jpeg,image/png,image/webp" multiple />
+        </label>
+        <div class="preview-grid" id="photo-preview"></div>
+      </section>
+
+      <!-- F. Seller Information -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">F</span>
+          <h2>Seller Information</h2>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="s-type">Seller Type <span class="req">*</span></label>
+            <select id="s-type" required>
+              <option value="private">Individual / Private Seller</option>
+              <option value="dealer">Registered Car Dealer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="s-name">Full Name or Dealer Company <span class="req">*</span></label>
+            <input type="text" id="s-name" placeholder="Name or Showroom" required />
+          </div>
+          <div class="field">
+            <label for="s-phone">Mobile / WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" id="s-phone" placeholder="+971 50 000 0000" required />
+          </div>
+          <div class="field">
+            <label for="s-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="s-email" placeholder="seller@example.com" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- G. Supporting Documents (Private) -->
+      <section class="form-section">
+        <div class="form-section-header">
+          <span class="section-step">G</span>
+          <h2>Supporting Documents (Private & Restricted)</h2>
+        </div>
+        <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: 1rem;">
+          Upload vehicle ownership evidence, registration card (Mulkiya), and trade licence (dealers only). These files are stored privately and visible <strong>only to ALFORSAN administrators</strong>.
+        </p>
+        <label class="upload-box" for="v-docs">
+          <strong>Click to attach private verification documents</strong>
+          <div class="upload-hint">PDF, JPG, or PNG • Max 10 MB per document</div>
+          <input type="file" id="v-docs" accept=".pdf,image/jpeg,image/png" multiple />
+        </label>
+        <div class="doc-list" id="doc-list"></div>
+      </section>
+
+      <div class="submit-bar">
+        <button type="button" class="btn btn-outline" id="save-draft-btn">Save as Draft</button>
+        <button type="submit" class="btn btn-gold">Submit for Admin Review →</button>
+      </div>
+    </form>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/sell.js"></script>
+</body>
+</html>

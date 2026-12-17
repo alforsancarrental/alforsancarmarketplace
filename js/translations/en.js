@@ -1,0 +1,18 @@
+export const EN = {
+  brandSub: 'Car Marketplace',
+  navHome: 'Home',
+  navBrowse: 'Browse Cars',
+  navPackages: 'Packages',
+  navAbout: 'About Us',
+  navContact: 'Contact',
+  login: 'Login',
+  sellCar: '+ Sell Your Car',
+  heroBadge: 'Admin-Reviewed Automotive Marketplace',
+  heroTitlePrefix: 'Find Your Next Car with',
+  heroSubtitle: 'Buy and sell cars with confidence. Discover great vehicles from private sellers and trusted dealers — every advertisement reviewed before going live.',
+  browseAll: 'Browse All Cars',
+  searchCars: 'Search Cars',
+  categoriesTitle: 'Vehicle Categories',
+  featuredTitle: 'Featured Vehicles',
+  latestTitle: 'Latest Advertisements',
+};

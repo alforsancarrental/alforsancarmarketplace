@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages/dashboard.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <a href="../index.html" class="dash-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <span class="brand-name">ALFORSAN</span>
+          <span class="brand-sub">Seller Portal</span>
+        </span>
+      </a>
+
+      <ul class="dash-nav">
+        <li><a href="seller.html" class="active">My Listings</a></li>
+        <li><a href="../sell.html">+ Submit New Car</a></li>
+        <li><a href="../browse.html">Browse Marketplace</a></li>
+        <li><a href="../packages.html">Advertising Packages</a></li>
+        <li><button type="button" id="logout-btn">Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1 id="seller-greeting">Seller Dashboard</h1>
+          <p>Manage your submitted vehicles, track admin approvals, and update asking prices.</p>
+        </div>
+        <a href="../sell.html" class="btn btn-gold">+ Sell Another Car</a>
+      </div>
+
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Listings</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending Review</div>
+          <div class="kpi-value gold" id="kpi-pending">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Published Live</div>
+          <div class="kpi-value" id="kpi-published">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Marked Sold</div>
+          <div class="kpi-value" id="kpi-sold">0</div>
+        </div>
+      </section>
+
+      <!-- Listings Table -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>My Vehicle Advertisements</h2>
+          <span class="badge badge-dark">Admin Approval Enforced</span>
+        </div>
+
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Ref ID</th>
+              <th>Vehicle</th>
+              <th>Asking Price</th>
+              <th>Status</th>
+              <th>Admin Feedback</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="seller-listings-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/seller-dashboard.js"></script>
+</body>
+</html>

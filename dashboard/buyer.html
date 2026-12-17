@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages/dashboard.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <a href="../index.html" class="dash-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <span class="brand-name">ALFORSAN</span>
+          <span class="brand-sub">Buyer Portal</span>
+        </span>
+      </a>
+
+      <ul class="dash-nav">
+        <li><a href="buyer.html" class="active">Saved & Compare</a></li>
+        <li><a href="../browse.html">Browse Marketplace</a></li>
+        <li><a href="../sell.html">Sell a Car</a></li>
+        <li><button type="button" id="logout-btn">Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1 id="buyer-greeting">Buyer Dashboard</h1>
+          <p>Compare saved vehicles, track your seller enquiries, and manage your buyer preferences.</p>
+        </div>
+        <a href="../browse.html" class="btn btn-gold">Browse More Cars</a>
+      </div>
+
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Saved Favourites</div>
+          <div class="kpi-value gold" id="bkpi-favs">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Compared (Max 3)</div>
+          <div class="kpi-value" id="bkpi-compare">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sent Enquiries</div>
+          <div class="kpi-value" id="bkpi-enquiries">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Preferred Currency</div>
+          <div class="kpi-value" style="font-size:1.25rem; margin-top:0.7rem;" id="bkpi-currency">AED</div>
+        </div>
+      </section>
+
+      <!-- Saved Vehicles -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>Saved Favourite Vehicles</h2>
+          <span class="badge badge-dark">Synced with Browser</span>
+        </div>
+
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Price</th>
+              <th>Mileage</th>
+              <th>Location</th>
+              <th>Seller</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="buyer-favs-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Side-by-Side Comparison -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>Vehicle Comparison (Up to 3 Cars)</h2>
+          <span class="badge badge-gold">Side-by-Side Specs</span>
+        </div>
+        <div id="buyer-compare-container"></div>
+      </section>
+
+      <!-- Enquiry History -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>Enquiry History & Log</h2>
+        </div>
+
+        <form id="buyer-enquiry-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem; margin-bottom:1.25rem;">
+          <select id="beq-vehicle" style="padding:0.65rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-bg);"></select>
+          <input type="text" id="beq-message" placeholder="Ask about inspection, viewing time, or price..." required style="padding:0.65rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-bg);" />
+          <button type="submit" class="btn btn-dark">Log Enquiry</button>
+        </form>
+
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Vehicle</th>
+              <th>Message</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="buyer-enquiries-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Buyer Profile -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>Buyer Profile Settings</h2>
+        </div>
+        <form id="buyer-profile-form" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; align-items:end;">
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--color-text-muted); margin-bottom:0.3rem;">Full Name</label>
+            <input type="text" id="bp-name" placeholder="Your Name" style="width:100%; padding:0.65rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-bg);" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--color-text-muted); margin-bottom:0.3rem;">Mobile / WhatsApp</label>
+            <input type="tel" id="bp-phone" placeholder="+971 50 000 0000" style="width:100%; padding:0.65rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-bg);" />
+          </div>
+          <div>
+            <label style="display:block; font-size:0.8rem; font-weight:700; color:var(--color-text-muted); margin-bottom:0.3rem;">Display Currency</label>
+            <select id="bp-currency" style="width:100%; padding:0.65rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-bg);">
+              <option value="AED">AED</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="IQD">IQD</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold">Save Profile</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/buyer-dashboard.js"></script>
+</body>
+</html>

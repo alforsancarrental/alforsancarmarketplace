@@ -1,0 +1,20 @@
+{
+  "workbench.colorCustomizations": {
+    "sideBar.foreground": "#ffffff",
+    "sideBarTitle.foreground": "#ffffff",
+    "list.foreground": "#ffffff",
+    "list.activeSelectionForeground": "#ffffff",
+    "list.inactiveSelectionForeground": "#ffffff",
+    "list.hoverForeground": "#ffffff",
+    "gitDecoration.modifiedResourceForeground": "#ffffff",
+    "gitDecoration.untrackedResourceForeground": "#ffffff",
+    "gitDecoration.addedResourceForeground": "#ffffff",
+    "gitDecoration.renamedResourceForeground": "#ffffff",
+    "gitDecoration.deletedResourceForeground": "#ffffff",
+    "gitDecoration.ignoredResourceForeground": "#ffffff"
+  },
+  "explorer.decorations.colors": true,
+  "files.associations": {
+    "*.sql": "sql"
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Details | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/vehicle.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <a href="browse.html">Browse Cars</a> / <span id="bc-title">Vehicle</span>
+    </div>
+
+    <div id="vehicle-content"></div>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">You Might Also Like</span>
+          <h2 class="section-title">Similar Vehicles</h2>
+        </div>
+      </div>
+      <div class="grid-3" id="similar-grid"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/vehicle.js"></script>
+</body>
+</html>

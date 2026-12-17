@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Cars | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/browse.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container page-banner-inner">
+      <div class="page-banner-copy">
+        <span class="page-banner-eyebrow">ALFORSAN VERIFIED MARKETPLACE</span>
+        <h1>Browse Verified Vehicles</h1>
+        <p>Explore reviewed listings from trusted dealers and private sellers across the UAE.</p>
+      </div>
+      <div class="trust-points" aria-label="Marketplace assurances">
+        <span><b>✓</b> Admin Reviewed</span>
+        <span><b>✓</b> Trusted Sellers</span>
+        <span><b>✓</b> Secure Enquiries</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container browse-layout">
+    <!-- Sidebar Filters -->
+    <aside class="filters-sidebar">
+      <div class="filters-header">
+        <h3>Filters</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="reset-filters">Reset</button>
+      </div>
+
+      <form id="filters-form">
+        <div class="filter-group">
+          <label for="f-q">Make / Model / Keyword</label>
+          <input type="text" id="f-q" placeholder="e.g. Porsche, S500..." />
+        </div>
+
+        <div class="filter-group">
+          <label for="f-category">Category</label>
+          <select id="f-category">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-maxPrice">Max Price (AED)</label>
+          <select id="f-maxPrice">
+            <option value="">Any Price</option>
+            <option value="100000">Up to 100,000</option>
+            <option value="200000">Up to 200,000</option>
+            <option value="350000">Up to 350,000</option>
+            <option value="500000">Up to 500,000</option>
+            <option value="1000000">Up to 1,000,000</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-minYear">Min Year</label>
+          <select id="f-minYear">
+            <option value="">Any Year</option>
+            <option value="2025">2025+</option>
+            <option value="2024">2024+</option>
+            <option value="2023">2023+</option>
+            <option value="2020">2020+</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-maxMileage">Max Mileage (km)</label>
+          <select id="f-maxMileage">
+            <option value="">Any Mileage</option>
+            <option value="10000">Under 10,000 km</option>
+            <option value="30000">Under 30,000 km</option>
+            <option value="60000">Under 60,000 km</option>
+            <option value="100000">Under 100,000 km</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-fuel">Fuel Type</label>
+          <select id="f-fuel">
+            <option value="">Any Fuel</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Electric">Electric</option>
+            <option value="Diesel">Diesel</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-sellerType">Seller Type</label>
+          <select id="f-sellerType">
+            <option value="">All Sellers</option>
+            <option value="dealer">Registered Dealer</option>
+            <option value="private">Private Seller</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="f-location">Location</label>
+          <input type="text" id="f-location" placeholder="Dubai, Sharjah, Abu Dhabi..." />
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-checkbox">
+            <input type="checkbox" id="f-featured" />
+            Featured Listings Only
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">Apply Filters</button>
+      </form>
+    </aside>
+
+    <!-- Results -->
+    <section>
+      <div class="results-toolbar">
+        <span class="results-count" id="results-count">0 Vehicles Found</span>
+        <div class="sort-control">
+          <label for="f-sort">Sort by:</label>
+          <select id="f-sort">
+            <option value="newest">Newest Listings</option>
+            <option value="price-asc">Lowest Price</option>
+            <option value="price-desc">Highest Price</option>
+            <option value="mileage-asc">Lowest Mileage</option>
+            <option value="year-desc">Newest Model Year</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" id="browse-grid"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/browse.js"></script>
+</body>
+</html>

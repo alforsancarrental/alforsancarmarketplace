@@ -1,0 +1,18 @@
+export const AR = {
+  brandSub: 'سوق السيارات',
+  navHome: 'الرئيسية',
+  navBrowse: 'تصفح السيارات',
+  navPackages: 'الباقات',
+  navAbout: 'من نحن',
+  navContact: 'تواصل معنا',
+  login: 'تسجيل الدخول',
+  sellCar: '+ أعلن عن سيارتك',
+  heroBadge: 'سوق سيارات معتمد بمراجعة الإدارة',
+  heroTitlePrefix: 'اعثر على سيارتك القادمة مع',
+  heroSubtitle: 'اشترِ وبِع سيارتك بثقة. اكتشف سيارات مميزة من ملاك أفراد ومعارض موثوقة — تتم مراجعة كل إعلان قبل نشره.',
+  browseAll: 'تصفح جميع السيارات',
+  searchCars: 'ابحث عن سيارة',
+  categoriesTitle: 'فئات المركبات',
+  featuredTitle: 'سيارات مميزة',
+  latestTitle: 'أحدث الإعلانات',
+};

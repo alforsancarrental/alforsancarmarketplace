@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/auth.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="auth-page">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Create Account</h1>
+        <p>Join ALFORSAN as a Buyer, Private Seller, or Car Dealer.</p>
+      </div>
+
+      <div class="role-tabs" role="tablist">
+        <button type="button" class="role-tab active" data-role="buyer">Buyer</button>
+        <button type="button" class="role-tab" data-role="seller">Seller</button>
+        <button type="button" class="role-tab" data-role="dealer">Dealer / Agent</button>
+      </div>
+
+      <form class="auth-form" id="register-form">
+        <input type="hidden" id="reg-role" value="buyer" />
+
+        <div class="auth-field">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="Your full name" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-phone">Mobile / WhatsApp Number</label>
+          <input type="tel" id="reg-phone" placeholder="+971 50 000 0000" required />
+        </div>
+
+        <div class="identity-only" id="identity-fields">
+          <div class="auth-form-grid">
+            <div class="auth-field">
+              <label for="reg-nationality">Nationality</label>
+              <input type="text" id="reg-nationality" placeholder="e.g. Emirati, Jordanian..." />
+            </div>
+            <div class="auth-field">
+              <label for="reg-country">Country of Residence</label>
+              <input type="text" id="reg-country" placeholder="e.g. United Arab Emirates" />
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label for="reg-id-type">Identification Document Type</label>
+            <select id="reg-id-type">
+              <option value="">Select document type</option>
+              <option value="passport">Passport</option>
+              <option value="driving-license">Driving Licence</option>
+              <option value="national-id">National ID</option>
+            </select>
+          </div>
+
+          <div class="identity-upload passport-upload" id="passport-upload">
+            <label for="reg-id-passport">Passport Image</label>
+            <input type="file" id="reg-id-passport" accept="image/jpeg,image/png,image/webp" />
+            <p>Upload a clear image of the passport biodata page.</p>
+          </div>
+
+          <div class="identity-upload dual-upload" id="dual-id-upload">
+            <div class="auth-field">
+              <label for="reg-id-front">Front of ID</label>
+              <input type="file" id="reg-id-front" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <div class="auth-field">
+              <label for="reg-id-back">Back of ID</label>
+              <input type="file" id="reg-id-back" accept="image/jpeg,image/png,image/webp" />
+            </div>
+            <p>Upload clear, readable front and back images.</p>
+          </div>
+        </div>
+
+        <div class="dealer-only" id="dealer-fields">
+          <div class="auth-field">
+            <label for="reg-company">Dealership / Company Name</label>
+            <input type="text" id="reg-company" placeholder="e.g. Crown Motors LLC" />
+          </div>
+          <div class="auth-field">
+            <label for="reg-licence">Trade Licence Number</label>
+            <input type="text" id="reg-licence" placeholder="CN-0000000" />
+          </div>
+          <p style="font-size: 0.78rem; color: #5c4808;">
+            Dealer accounts require administrator verification of your trade licence before dealer badges appear publicly.
+          </p>
+        </div>
+
+        <div class="auth-field">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" minlength="6" placeholder="Minimum 6 characters" required />
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 0.5rem;">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/auth.js"></script>
+</body>
+</html>

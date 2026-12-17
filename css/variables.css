@@ -1,0 +1,43 @@
+:root {
+  /* Brand Colors - Black & Gold on White */
+  --color-black: #0a0a0a;
+  --color-charcoal: #171717;
+  --color-dark-surface: #222222;
+  --color-gold: #c9a227;
+  --color-gold-light: #e3c15b;
+  --color-gold-dark: #9e7d16;
+  --color-gold-glow: rgba(201, 162, 39, 0.25);
+
+  /* Neutral Surfaces */
+  --color-white: #ffffff;
+  --color-bg: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-border: #e5e5e0;
+  --color-text: #141414;
+  --color-text-muted: #5c5c5c;
+
+  /* Status Colors */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* Typography */
+  --font-en: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-ar: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1280px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --nav-height: 76px;
+
+  /* Shadows & Transitions */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.14);
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}

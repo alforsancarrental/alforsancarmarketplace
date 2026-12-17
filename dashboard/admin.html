@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Approval Dashboard | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages/dashboard.css" />
+</head>
+<body>
+  <div class="dash-shell">
+    <!-- Sidebar -->
+    <aside class="dash-sidebar">
+      <a href="../index.html" class="dash-brand">
+        <span class="brand-mark">A</span>
+        <span class="brand-text">
+          <span class="brand-name">ALFORSAN</span>
+          <span class="brand-sub">Admin Console</span>
+        </span>
+      </a>
+
+      <ul class="dash-nav">
+        <li><a href="admin.html" class="active">Listing Approvals</a></li>
+        <li><a href="../browse.html">Public Catalogue</a></li>
+        <li><a href="seller.html">Seller View</a></li>
+        <li><a href="dealer.html">Dealer View</a></li>
+        <li><a href="buyer.html">Buyer View</a></li>
+        <li><button type="button" id="logout-btn">Sign Out</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div>
+          <h1>Marketplace Administration & Approval</h1>
+          <p>Review submitted vehicles, verify ownership/dealer documents, and control public publication.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <label for="admin-status-filter" style="font-size:0.84rem; font-weight:700; color:var(--color-text-muted);">Filter:</label>
+          <select id="admin-status-filter" style="padding:0.5rem 0.75rem; border:1px solid var(--color-border); border-radius:6px; background:var(--color-surface);">
+            <option value="all">All Statuses</option>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Additional Information Required">Additional Info Required</option>
+            <option value="Published">Published</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Suspended">Suspended</option>
+            <option value="Sold">Sold</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Submissions</div>
+          <div class="kpi-value" id="akpi-total">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending Review</div>
+          <div class="kpi-value gold" id="akpi-pending">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Published Public</div>
+          <div class="kpi-value" id="akpi-published">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rejected / Suspended</div>
+          <div class="kpi-value" id="akpi-flagged">0</div>
+        </div>
+      </section>
+
+      <!-- Moderation Queue -->
+      <section class="dash-panel">
+        <div class="dash-panel-header">
+          <h2>Vehicle Moderation Queue</h2>
+          <span class="badge badge-gold">Gatekeeper Active</span>
+        </div>
+
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>Ref ID</th>
+              <th>Vehicle & Seller</th>
+              <th>Price</th>
+              <th>Docs / Photos</th>
+              <th>Status</th>
+              <th>Review Notes & Feedback</th>
+              <th>Moderation Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-queue-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="../js/pages/admin-dashboard.js"></script>
+</body>
+</html>

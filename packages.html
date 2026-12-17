@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advertising Packages | ALFORSAN CAR MARKETPLACE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/packages.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section class="packages-banner">
+    <div class="container">
+      <h1>Advertising Packages & Dealer Plans</h1>
+      <p>Start with free listings or boost visibility with featured placements and dealership subscriptions. Every listing still goes through administrator review.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Promotional Code Bar -->
+      <div class="promo-bar">
+        <div>
+          <strong>Have a Promotional Code?</strong>
+          <div style="font-size:0.84rem; color:var(--color-text-muted);">Try <code>ALFORSAN20</code> in development for 20% off paid packages.</div>
+        </div>
+        <div class="promo-input-group">
+          <input type="text" id="promo-input" placeholder="ENTER CODE" />
+          <button type="button" class="btn btn-dark btn-sm" id="apply-promo-btn">Apply Code</button>
+        </div>
+      </div>
+
+      <!-- Packages Grid -->
+      <div class="pricing-grid" id="packages-grid"></div>
+
+      <!-- Active Selection Summary -->
+      <div class="dash-panel" id="selected-plan-box" style="display:none; background:var(--color-surface); border:1px solid var(--color-gold); border-radius:var(--radius-md); padding:1.5rem;">
+        <h3>Selected Package Summary</h3>
+        <p id="selected-plan-details" style="margin:0.5rem 0 1rem; color:var(--color-text-muted);"></p>
+        <a href="sell.html" class="btn btn-gold btn-sm">Continue to Vehicle Submission →</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="js/pages/packages.js"></script>
+</body>
+</html>
