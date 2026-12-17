@@ -71,6 +71,16 @@ if (urlRole && ['buyer', 'seller', 'dealer'].includes(urlRole)) {
   selectRole(urlRole);
 }
 
+const returnToSell = new URLSearchParams(window.location.search).get('redirect') === 'sell.html';
+if (returnToSell) {
+  const accountSwitchLink = document.querySelector('.auth-footer a');
+  if (accountSwitchLink) {
+    accountSwitchLink.href = document.getElementById('register-form')
+      ? 'login.html?redirect=sell.html'
+      : 'register.html?role=seller&redirect=sell.html';
+  }
+}
+
 // Login Handler
 document.getElementById('login-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -80,9 +90,14 @@ document.getElementById('login-form')?.addEventListener('submit', async (e) => {
 
   try {
     const user = await loginUser({ email, password, role });
-    showToast(`Welcome back, ${user.fullName}!`);
+    const canSell = ['seller', 'dealer'].includes(user.role);
+    showToast(returnToSell && !canSell
+      ? 'A Seller or Dealer / Agent account is required to list a car.'
+      : `Welcome back, ${user.fullName}!`);
     setTimeout(() => {
-      window.location.href = getDashboardUrl(user.role);
+      window.location.href = returnToSell && canSell
+        ? 'sell.html'
+        : getDashboardUrl(user.role);
     }, 600);
   } catch (err) {
     showToast(err.message || 'Login failed. Please check your credentials.');
@@ -93,6 +108,10 @@ document.getElementById('login-form')?.addEventListener('submit', async (e) => {
 document.getElementById('register-form')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const role = regRoleInput.value;
+  if (returnToSell && role === 'buyer') {
+    showToast('Choose Seller or Dealer / Agent to continue to car listings.');
+    return;
+  }
   if ((role === 'seller' || role === 'dealer') && idType?.value) {
     updateIdentityUploadRequirements();
   }
@@ -123,7 +142,9 @@ document.getElementById('register-form')?.addEventListener('submit', async (e) =
     const user = await registerUser(payload);
     showToast('Account created successfully!');
     setTimeout(() => {
-      window.location.href = getDashboardUrl(user.role);
+      window.location.href = returnToSell && ['seller', 'dealer'].includes(user.role)
+        ? 'sell.html'
+        : getDashboardUrl(user.role);
     }, 600);
   } catch (err) {
     showToast(err.message || 'Registration failed.');

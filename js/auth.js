@@ -153,11 +153,11 @@ export async function loginUser({ email, password, role }) {
     const approvedRoles = (roleRows || []).map((row) => row.role);
     const metadataRole = data.user.user_metadata?.role;
     const allowedRoles = new Set(['buyer', 'seller', 'dealer']);
-    let approvedRole = approvedRoles.includes('admin')
+    const approvedRole = approvedRoles.includes('admin')
       ? 'admin'
       : approvedRoles.find((item) => allowedRoles.has(item))
         || (allowedRoles.has(metadataRole) ? metadataRole : null)
-        || (allowedRoles.has(role) ? role : 'buyer');
+        || 'buyer';
 
     const user = {
       id: data.user.id,
